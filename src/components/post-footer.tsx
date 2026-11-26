@@ -1,5 +1,5 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
 import * as React from "react"
+import Disqus from "gatsby-plugin-disqus"
 
 type PostFooterProps = {
   post: {
@@ -25,6 +25,14 @@ type PostFooterProps = {
   }
 }
 
-const PostFooter = ({ post }: PostFooterProps) => null
+const PostFooter = ({ post }: PostFooterProps) => {
+  const disqusConfig = {
+    url: `https://sashirajc.github.io${post.slug}`,
+    identifier: post.slug,
+    title: post.title,
+  }
+
+  return <Disqus config={disqusConfig} />
+}
 
 export default PostFooter

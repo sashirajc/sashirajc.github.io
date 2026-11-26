@@ -6,7 +6,6 @@ import Layout from "./layout"
 import ItemTags from "./item-tags"
 import Seo from "./seo"
 import PostFooter from "./post-footer"
-import Disqus from 'gatsby-plugin-disqus'
 
 type PostProps = {
   data: {
@@ -71,10 +70,6 @@ const Post = ({ data: { post } }: PostProps) => (
     >
       <MDXRenderer>{post.body}</MDXRenderer>
     </section>
-    <Disqus 
-      identifier={post.title}
-      title={post.title}
-    />
     <PostFooter post={post} />
   </Layout>
 )

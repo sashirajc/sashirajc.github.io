@@ -1,8 +1,10 @@
-require(`dotenv`).config({
-  path: `.env`,
-})
-
-const path = require("path");
+try {
+  require(`dotenv`).config({
+    path: `.env`,
+  })
+} catch {
+  // dotenv optional if environment variables are injected directly
+}
 
 module.exports = {
   siteMetadata: {
@@ -19,34 +21,19 @@ module.exports = {
     author: `@sashalex91`,
   },
   plugins: [
-    {
+    process.env.GTA && {
       resolve: `gatsby-plugin-gtag`,
       options: {
-        // You can add multiple tracking ids and a pageview event will be fired for all of them.
         trackingId: process.env.GTA,
-          // process.env.GAS, // Google Analytics / GA / GAS
-          
-          // process.env.GAD, // Google Ads / Adwords / AW / GAD
-          // process.env.MAF, // Marketing Platform advertising products (Display & Video 360, Search Ads 360, and Campaign Manager) / MAF
-        // ],
-        // This object gets passed directly to the gtag config command
-        // This config will be shared across all trackingIds
         gtagConfig: {
-          // optimize_id: process.env.GTA,
           anonymize_ip: true,
           cookie_expires: 0,
-          send_page_view: true
+          send_page_view: true,
         },
-        // This object is used for configuration specific to this plugin
         pluginConfig: {
-          // Puts tracking script in the head instead of the body
           head: false,
-          // Setting this parameter is also optional
           respectDNT: false,
-          // Avoids sending pageview hits from custom paths
           exclude: [],
-          // Defaults to https://www.googletagmanager.com
-          origin: "https://sashirajc.github.io",
         },
       },
     },
@@ -79,16 +66,16 @@ module.exports = {
           },
           {
             name: `StackOverflow`,
-            url: `http://stackoverflow.com/users/6279370/sashi?tab=profile`
+            url: `https://stackoverflow.com/users/6279370/sashi?tab=profile`,
           },
           {
             name: `GitHub`,
-            url: `https://github.com/sashirajc`
+            url: `https://github.com/sashirajc`,
           },
           {
             name: `Email`,
-            url: `mailto:sashirajc@gmail.com`
-          }
+            url: `mailto:sashirajc@gmail.com`,
+          },
         ],
       },
     },
@@ -96,9 +83,10 @@ module.exports = {
       resolve: `gatsby-omni-font-loader`,
       options: {
         enableListener: true,
-        preconnect: [`https://fonts.gstatic.com`],
-        // If you plan on changing the font you'll also need to adjust the Theme UI config to edit the CSS
-        // See: https://github.com/LekoArts/gatsby-themes/tree/main/examples/minimal-blog#changing-your-fonts
+        preconnect: [
+          `https://fonts.googleapis.com`,
+          `https://fonts.gstatic.com`,
+        ],
         web: [
           {
             name: `IBM Plex Sans`,
@@ -111,14 +99,12 @@ module.exports = {
     {
       resolve: `gatsby-plugin-manifest`,
       options: {
-        name: `minimal-blog - @lekoarts/gatsby-theme-minimal-blog`,
-        short_name: `minimal-blog`,
-        description: `Typography driven, feature-rich blogging theme with minimal aesthetics. Includes tags/categories support and extensive features for code blocks such as live preview, line numbers, and code highlighting.`,
+        name: `Sashiraj Chandrasekaran`,
+        short_name: `sashirajc`,
+        description: `Personal blog of Sashiraj Chandrasekaran. Opinions are my own.`,
         start_url: `/`,
         background_color: `#fff`,
-        // This will impact how browsers show your PWA/website
-        // https://css-tricks.com/meta-theme-color-and-trickery/
-        // theme_color: `#6B46C1`,
+        theme_color: `#6B46C1`,
         display: `standalone`,
         icons: [
           {
@@ -178,7 +164,7 @@ module.exports = {
               }
             `,
             output: `rss.xml`,
-            title: `Minimal Blog - @lekoarts/gatsby-theme-minimal-blog`,
+            title: `Sashiraj Chandrasekaran`,
           },
         ],
       },
@@ -186,8 +172,8 @@ module.exports = {
     {
       resolve: `gatsby-plugin-disqus`,
       options: {
-        shortname: `sashirajc-github-io`
-      }
+        shortname: `sashirajc-github-io`,
+      },
     },
   ].filter(Boolean),
 }
