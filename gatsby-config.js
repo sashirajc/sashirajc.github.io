@@ -2,7 +2,7 @@ try {
   require(`dotenv`).config({
     path: `.env`,
   })
-} catch {
+} catch (e) {
   // dotenv optional if environment variables are injected directly
 }
 

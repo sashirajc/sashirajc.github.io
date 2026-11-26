@@ -9,6 +9,10 @@ module.exports = {
     node: true,
     es6: true,
   },
+  parserOptions: {
+    ecmaVersion: 2020,
+    sourceType: "module",
+  },
   extends: [
     "eslint:recommended",
     "plugin:react/recommended",

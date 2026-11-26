@@ -9,30 +9,35 @@ Personal blog of Sashiraj Chandrasekaran built with Gatsby and [@lekoarts/gatsby
 
 ## Getting Started
 
-1. **Install dependencies**:
+1. **Use Node 18**:
+   ```bash
+   nvm use
+   ```
+
+2. **Install dependencies**:
    ```bash
    npm install
    ```
 
-2. **Environment Variables**:
+3. **Environment Variables**:
    Copy `.env.example` to `.env` and set your Google Analytics ID (if needed):
    ```bash
    cp .env.example .env
    ```
 
-3. **Start local development**:
+4. **Start local development**:
    ```bash
    npm run develop
    ```
    Open [http://localhost:8000](http://localhost:8000) to view your site.
 
-4. **Production Build & Test**:
+5. **Production Build & Test**:
    ```bash
    npm run build
    npm run serve
    ```
 
-5. **Deploy**:
+6. **Deploy**:
    ```bash
    npm run deploy
    ```

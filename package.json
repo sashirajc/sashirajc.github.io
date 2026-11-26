@@ -6,13 +6,18 @@
   "author": "Sashiraj Chandrasekaran",
   "license": "MIT",
   "scripts": {
+    "check-node": "node -e 'if (parseInt(process.versions.node) >= 20) { console.error(\"\\n\\x1b[31mError: Gatsby 4 requires Node 18. Your active version is \" + process.version + \". Please run \\\"nvm use\\\" first.\\x1b[0m\\n\"); process.exit(1); }'",
+    "prebuild": "npm run check-node",
     "build": "gatsby build",
+    "predevelop": "npm run check-node",
     "develop": "gatsby develop",
+    "prestart": "npm run check-node",
     "start": "gatsby develop",
+    "preserve": "npm run check-node",
     "serve": "gatsby serve",
     "clean": "gatsby clean",
     "deploy": "gatsby build && gh-pages -d public",
-    "lint": "eslint . --ext .js,.jsx,.ts,.tsx"
+    "lint": "eslint . --ext .js,.jsx && tsc --noEmit"
   },
   "dependencies": {
     "@lekoarts/gatsby-theme-minimal-blog": "^4.0.0",

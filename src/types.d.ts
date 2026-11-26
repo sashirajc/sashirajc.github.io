@@ -137,3 +137,19 @@ interface HighlightProps {
   code: string
   children: (props: RenderProps) => React.ReactNode
 }
+
+declare module "gatsby-plugin-disqus" {
+  import * as React from "react"
+  export interface DisqusConfig {
+    url?: string
+    identifier?: string
+    title?: string
+    [key: string]: any
+  }
+  export interface DisqusProps {
+    config?: DisqusConfig
+    [key: string]: any
+  }
+  export const Disqus: React.FC<DisqusProps>
+  export default Disqus
+}
