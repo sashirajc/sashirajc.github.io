@@ -4,12 +4,12 @@ Personal blog of Sashiraj Chandrasekaran built with Gatsby and [@lekoarts/gatsby
 
 ## Requirements
 
-- **Node.js**: `^16.0.0 || ^18.0.0` (LTS Node 18 recommended)
+- **Node.js**: `>=18.0.0 <26.0.0` (Node 24 supported)
 - **Package Manager**: `npm`
 
 ## Getting Started
 
-1. **Use Node 18**:
+1. **Use the configured Node version** (optional, if using `nvm`):
    ```bash
    nvm use
    ```

@@ -36,10 +36,11 @@ This file holds the main contents of each blog post.
 4. You will need gh-pages package to deploy. Create a new script 
 in the `packages.json` file called `deploy` 
 
->       "scripts": {
->        "deploy": "gatsby build && gh-pages -d public"
->       },
->
+```json
+"scripts": {
+  "deploy": "gatsby build && gh-pages -d public"
+}
+```
 
 6. Run `npm run deploy` to deploy your site. This will create a new branch 
 called `gh-pages` and this branch is used by Github pages to build the site.

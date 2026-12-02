@@ -1,5 +1,7 @@
 import * as React from "react"
-import Layout from "../components/layout"
+
+// eslint-disable-next-line @typescript-eslint/no-var-requires
+const Layout = require("@lekoarts/gatsby-theme-minimal-blog/src/components/layout").default
 
 const NotFound = () => (
   <Layout>
