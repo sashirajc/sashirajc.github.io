@@ -1,0 +1,2 @@
+"use strict";(self.webpackChunksashirajc_blog=self.webpackChunksashirajc_blog||[]).push([[453],{731:function(e,l,n){n.r(l);var t=n(6540);const a=n(3328).A;l.default=()=>t.createElement(a,null,t.createElement("h1",null,"404 - Page Not Found"),t.createElement("p",null,"Unfortunately we couldn't find what you were looking for :("))}}]);
+//# sourceMappingURL=component---src-pages-404-tsx-95c66be727bde8b7c0fa.js.map
