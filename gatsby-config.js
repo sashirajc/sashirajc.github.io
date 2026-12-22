@@ -21,20 +21,12 @@ module.exports = {
     author: `@sashalex91`,
   },
   plugins: [
-    process.env.GTA && {
+    {
       resolve: `gatsby-plugin-gtag`,
       options: {
-        trackingId: process.env.GTA,
-        gtagConfig: {
-          anonymize_ip: true,
-          cookie_expires: 0,
-          send_page_view: true,
-        },
-        pluginConfig: {
-          head: false,
-          respectDNT: false,
-          exclude: [],
-        },
+        trackingId: `G-JHMWFXGDEH`,
+        anonymize: true,
+        head: false,
       },
     },
     {

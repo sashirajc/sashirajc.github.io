@@ -7,6 +7,19 @@ Personal blog of Sashiraj Chandrasekaran built with Gatsby and [@lekoarts/gatsby
 - **Node.js**: `>=18.0.0 <26.0.0` (Node 24 supported)
 - **Package Manager**: `npm`
 
+## Google Analytics
+
+The site uses `gatsby-plugin-gtag` for Google Analytics 4 page views, including
+navigation between pages. The Measurement ID is configured directly in
+`gatsby-config.js`; no environment variable is needed. To use a different
+property, update `trackingId` there. Analytics runs in production builds, not
+in development by default.
+
+In GA4, useful reports include **Traffic acquisition** (source/medium),
+**Pages and screens** (popular posts), and **Demographics details** (location,
+when available). Reporting can take time to populate, and low-traffic or
+privacy-limited data may be withheld or aggregated.
+
 ## Getting Started
 
 1. **Use the configured Node version** (optional, if using `nvm`):
@@ -19,25 +32,19 @@ Personal blog of Sashiraj Chandrasekaran built with Gatsby and [@lekoarts/gatsby
    npm install
    ```
 
-3. **Environment Variables**:
-   Copy `.env.example` to `.env` and set your Google Analytics ID (if needed):
-   ```bash
-   cp .env.example .env
-   ```
-
-4. **Start local development**:
+3. **Start local development**:
    ```bash
    npm run develop
    ```
    Open [http://localhost:8000](http://localhost:8000) to view your site.
 
-5. **Production Build & Test**:
+4. **Production Build & Test**:
    ```bash
    npm run build
    npm run serve
    ```
 
-6. **Deploy**:
+5. **Deploy**:
    ```bash
    npm run deploy
    ```
