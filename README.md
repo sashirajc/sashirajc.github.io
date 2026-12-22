@@ -45,10 +45,16 @@ privacy-limited data may be withheld or aggregated.
    ```
 
 5. **Deploy**:
+   Push a commit to `main` to build and publish automatically with
+   [GitHub Actions](./.github/workflows/deploy.yml). You can also run the
+   workflow manually from the repository's **Actions** tab.
+
+   For a local manual deployment instead:
    ```bash
    npm run deploy
    ```
-   This builds the site and publishes the `public/` directory to GitHub Pages.
+   This builds the site and publishes the `public/` directory to the `gh-pages`
+   branch.
 
 ## Project Structure
 
