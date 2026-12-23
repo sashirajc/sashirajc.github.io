@@ -9,10 +9,10 @@ Personal blog of Sashiraj Chandrasekaran built with Gatsby and [@lekoarts/gatsby
 
 ## Google Analytics
 
-The site uses `gatsby-plugin-gtag` for Google Analytics 4 page views, including
-navigation between pages. The Measurement ID is configured directly in
-`gatsby-config.js`; no environment variable is needed. To use a different
-property, update `trackingId` there. Analytics runs in production builds, not
+The site uses `gatsby-plugin-google-gtag` for Google Analytics 4 page views,
+including navigation between pages. The Measurement ID is configured directly
+in `gatsby-config.js`; no environment variable is needed. To use a different
+property, update `trackingIds` there. Analytics runs in production builds, not
 in development by default.
 
 In GA4, useful reports include **Traffic acquisition** (source/medium),
