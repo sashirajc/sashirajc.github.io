@@ -50,10 +50,6 @@ module.exports = {
         ],
         externalLinks: [
           {
-            name: `Twitter`,
-            url: `https://twitter.com/sashalex91`,
-          },
-          {
             name: `LinkedIn`,
             url: `https://www.linkedin.com/in/sashirajc/`,
           },
